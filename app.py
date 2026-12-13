@@ -1,13 +1,26 @@
-import glob
 import os
 import streamlit as st
 from rag.care_assistant import CareAssistant
 
 st.set_page_config(
     page_title="CareCoord AI | Early Intervention Assistant",
-    page_icon="🩺",
     layout="wide",
 )
+
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background-color: #FFE4EC;
+    }
+    [data-testid="stSidebar"] {
+        background-color: #FFD1DF;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 def load_api_key() -> str:
     """Reads GEMINI_API_KEY from environment variables or Streamlit cloud secrets."""
@@ -20,14 +33,26 @@ def load_api_key() -> str:
         return ""
 
 
+def load_sample_docs(assistant: CareAssistant) -> None:
+    """Automatically ingests all .txt and .json files from the data/ folder."""
+    if not os.path.exists("data"):
+        return
+    for fname in sorted(os.listdir("data")):
+        if not fname.lower().endswith((".txt", ".json")):
+            continue
+        path = os.path.join("data", fname)
+        if os.path.isfile(path):
+            with open(path, "rb") as f:
+                assistant.ingest_file(fname, f.read())
+
+
 api_key = load_api_key()
 
-st.title("🩺 CareCoord AI: Early Intervention Scheduling & Care Assistant")
+st.title("CareCoord AI: Early Intervention Scheduling & Care Assistant")
 st.markdown(
     "Designed for **Early Intervention Service Coordinators and Therapists** to look up "
     "scheduling rules, telehealth eligibility, client IFSP preferences, and therapist matches."
 )
-
 
 if not api_key:
     st.error(
@@ -36,9 +61,14 @@ if not api_key:
     )
     st.stop()
 
-
 if "assistant" not in st.session_state:
     st.session_state.assistant = CareAssistant(api_key=api_key)
+    with st.spinner("Loading sample Early Intervention documents..."):
+        try:
+            load_sample_docs(st.session_state.assistant)
+        except Exception as e:
+            st.error(f"Error loading sample documents: {e}")
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
@@ -46,24 +76,8 @@ if "messages" not in st.session_state:
 with st.sidebar:
     st.header("📂 Knowledge Base")
 
-    if st.button("Load Sample EI Docs", use_container_width=True):
-        sample_paths = sorted(glob.glob("data/*.*"))
-        if not sample_paths:
-            st.warning("No files found in `data/`.")
-        for path in sample_paths:
-            fname = os.path.basename(path)
-            if not fname.lower().endswith((".txt", ".json")):
-                continue
-            with open(path, "rb") as f:
-                try:
-                    added = st.session_state.assistant.ingest_file(fname, f.read())
-                    if added > 0:
-                        st.success(f"Loaded {fname} ({added} chunks)")
-                except Exception as e:
-                    st.error(f"Failed {fname}: {e}")
-
     uploaded_files = st.file_uploader(
-        "Upload Policies or Client/Therapist Records (.txt, .json)",
+        "Upload Additional Policies or Records (.txt, .json)",
         type=["txt", "json"],
         accept_multiple_files=True,
     )
