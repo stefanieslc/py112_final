@@ -1,0 +1,35 @@
+[
+    {
+        "uci": 7000000,
+        "dob": "2026-01-01",
+        "location": "Alhambra",
+        "service": "Physical Therapy 2x/week",
+        "language": ["English", "Mandarin"],
+        "therapist_id": 2,
+        "preferred_schedule":  "Weekdays mornings before 11 am",
+        "telehealth": false,
+        "notes": "sessions at park or library"
+    },
+    {
+        "uci": 7000001,
+        "dob": "2025-01-02",
+        "location": "Boyle Heights",
+        "service": "Occupational Therapy 1x/week",
+        "language": ["English"],
+        "therapist_id": 1,
+        "preferred_schedule":  "Weekdays afternoon after 11 am",
+        "telehealth": false,
+        "notes": "therapist with feeding experience"
+    },
+    {
+        "uci": 7000002,
+        "dob": "2025-11-03",
+        "location": "Boyle Heights",
+        "service": "Occupational Therapy 1x/month",
+        "language": ["Spanish"],
+        "therapist_id": 1,
+        "preferred_schedule":  "Weekdays before 10am or after 2pm",
+        "telehealth": false,
+        "notes": ""
+    }
+]

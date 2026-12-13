@@ -1,0 +1,35 @@
+[
+  {
+    "therapist_id": 1,
+    "name": "Stefanie Cheung",
+    "discipline": "Occupational Therapy",
+    "languages": ["English", "Cantonese", "Spanish"],
+    "feeding_specialty": true,
+    "service_areas": ["Boyle Heights"],
+    "availability": "Monday through Friday, 8:30 AM to 4:30 PM",
+    "telehealth_accept": false,
+    "notes": ""
+  },
+  {
+    "therapist_id": 2,
+    "name": "David Chen",
+    "discipline": "Physical Therapy",
+    "languages": ["English", "Mandarin"],
+    "feeding_specialty": false,
+    "service_areas": ["El Sereno", "Alhambra", "Monterey Park"],
+    "availability": "Monday, Wednesday, Friday, 8:00 AM to 5:00 PM",
+    "telehealth_accept": false,
+    "notes": "does not take short term authorization that is fewer than 4 months"
+  },
+  {
+    "therapist_id": 3,
+    "name": "Amy Cha",
+    "discipline": "Speech-Language Pathology",
+    "languages": ["English"],
+    "feeding_specialty": true,
+    "service_areas": ["Pasadena", "El Sereno", "Highland Park"],
+    "availability": "Tuesday and Thursday, 9:00 AM to 5:00 PM",
+    "telehealth_accept": true,
+    "notes": "full caseload until Feb 2027"
+  }
+]
